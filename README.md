@@ -25,7 +25,7 @@ You can install any one of them on its own or all six together. Each mod ships f
 | <img src="assets/source/menu.png" width="48"> | **[VImenu](https://github.com/PEVsufferer/VImenu)** | Single-player, offline mod menu and trainer overlay. | [Release](https://github.com/PEVsufferer/VImenu/releases/latest) |
 | <img src="assets/source/cam.png" width="48"> | **[ViceCam](https://github.com/PEVsufferer/ViceCam)** | Freecam, teleport and benchmark-tour overlay for controller and keyboard/mouse. | [Release](https://github.com/PEVsufferer/ViceCam/releases/latest) |
 | <img src="assets/source/mon.png" width="48"> | **[ViceMon](https://github.com/PEVsufferer/ViceMon)** | In-process performance HUD and FrameView-compatible CSV benchmarker. | [Release](https://github.com/PEVsufferer/ViceMon/releases/latest) |
-| <img src="assets/source/drive.png" width="48"> | **[ViceDrive](https://github.com/PEVsufferer/ViceDrive)** | In-vehicle digital dash (speed, RPM, gear, G-meter, 0–100 timer) and custom car radio for streams and local playlists. | [Release](https://github.com/PEVsufferer/ViceDrive/releases/latest) |
+| <img src="assets/source/drive.png" width="48"> | **[ViceDrive](https://github.com/PEVsufferer/ViceDrive)** | In-vehicle digital dash (speed, RPM, gear, G-meter, 0–100 timer) with live pointer-chain telemetry, and a car radio for streams, local playlists and Spotify (car sync). | [Release](https://github.com/PEVsufferer/ViceDrive/releases/latest) |
 | <img src="assets/source/crash.png" width="48"> | **[ViceCrash](https://github.com/PEVsufferer/ViceCrash)** | Crash catcher, D3D12 DRED GPU-fault analyzer and report viewer. | [Release](https://github.com/PEVsufferer/ViceCrash/releases/latest) |
 
 ## Install
@@ -63,7 +63,7 @@ The default keys never overlap, so all six mods can run at once. Every bind fire
 | ViceMon | `Ctrl+Shift+C` | | Cycle HUD corner |
 | ViceDrive | `F8` | | Open / close the radio panel |
 | ViceDrive | `Shift+F8` | | Show / hide the dash |
-| ViceDrive | `[` / `]` or wheel, `,` / `.`, `\`, `'` | | Station, volume, mute, power (radio panel open) |
+| ViceDrive | `[` / `]` or wheel, `,` / `.`, `\`, `'` | | Station, volume, mute, power (radio panel open); on the Spotify station `[` / `]` skip tracks and `Shift+[` / `Shift+]` change station |
 | ViceCrash | none | | Opens by itself after a crash; run `ViceCrashUI.exe` for Pre-Flight Scan |
 | ViceASI | none | | Configure with `ViceASI-Setup.exe` |
 
