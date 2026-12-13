@@ -120,7 +120,7 @@ You need Windows, PowerShell 5.1+ and the [GitHub CLI](https://cli.github.com/).
 .\scripts\bundle_vicesuite.ps1 -FromBuild VImenu,ViceCam   # take those plugins from ..\<Mod>\build\Release
 ```
 
-`-FromBuild` only accepts a checkout with no uncommitted changes and a build newer than its sources. The bundle's `README.txt` then lists the version as e.g. `v1.2.0+main.47ab2b0`.
+`-FromBuild` only accepts a checkout with no uncommitted changes and a build newer than its sources. The bundle's `README.txt` then lists the version as e.g. `v1.2.1+main.5173201`.
 
 The script checks the bundle and stops if:
 - a proxy DLL is anywhere other than `ViceASI\dlls\`;
