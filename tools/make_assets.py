@@ -15,6 +15,7 @@ MODS = {  # repo -> (source emblem, tagline)
     "VImenu": ("menu.png", "Trainer & Menu"),
     "ViceCam": ("cam.png", "Cinematic Freecam"),
     "ViceMon": ("mon.png", "Performance Telemetry"),
+    "ViceDrive": ("drive.png", "Dash & Radio"),
     "ViceCrash": ("crash.png", "Crash Diagnostics & Hooking"),
     "ViceASI": ("ASI.png", "Core Plugin Loader"),
     "ViceSuite": ("suite.png", "DirectX 12 Modding Suite"),
@@ -111,7 +112,7 @@ def banner(logo: Image.Image, suite: Image.Image, name: str, tagline: str) -> Im
     small = font(["consola.ttf"], 24)
     d.text((480, 70), name, font=title, fill=(255, 255, 255))
     d.text((484, 200), tagline, font=sub, fill=SKY)
-    if name == "ViceSuite":  # hub banner: the five mod emblems instead of the "part of" badge
+    if name == "ViceSuite":  # hub banner: every mod emblem instead of the "part of" badge
         for i, (src, _) in enumerate(m for r, m in MODS.items() if r != "ViceSuite"):
             em = square_crop(key_out(SRC / src)).resize((76, 76), Image.Resampling.LANCZOS)
             bg.paste(em, (480 + i * 92, 258), em)

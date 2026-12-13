@@ -7,12 +7,12 @@
 ![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-FFB02E)
 ![API: DirectX 12](https://img.shields.io/badge/API-DirectX%2012-FF708F)
 
-ViceSuite is five small, open-source mods for DirectX 12 games on Windows x64. They share:
+ViceSuite is six small, open-source mods for DirectX 12 games on Windows x64. They share:
 - one look: the same palette and icons;
 - one conflict-free keymap;
 - one place for settings and logs.
 
-You can install any one of them on its own or all five together. Each mod ships from its own repository; this hub holds:
+You can install any one of them on its own or all six together. Each mod ships from its own repository; this hub holds:
 - the shared brand assets;
 - the docs that span the suite;
 - the script that builds the all-in-one download.
@@ -25,6 +25,7 @@ You can install any one of them on its own or all five together. Each mod ships 
 | <img src="assets/source/menu.png" width="48"> | **[VImenu](https://github.com/PEVsufferer/VImenu)** | Single-player, offline mod menu and trainer overlay. | [Release](https://github.com/PEVsufferer/VImenu/releases/latest) |
 | <img src="assets/source/cam.png" width="48"> | **[ViceCam](https://github.com/PEVsufferer/ViceCam)** | Freecam, teleport and benchmark-tour overlay for controller and keyboard/mouse. | [Release](https://github.com/PEVsufferer/ViceCam/releases/latest) |
 | <img src="assets/source/mon.png" width="48"> | **[ViceMon](https://github.com/PEVsufferer/ViceMon)** | In-process performance HUD and FrameView-compatible CSV benchmarker. | [Release](https://github.com/PEVsufferer/ViceMon/releases/latest) |
+| <img src="assets/source/drive.png" width="48"> | **[ViceDrive](https://github.com/PEVsufferer/ViceDrive)** | In-vehicle digital dash (speed, RPM, gear, G-meter, 0–100 timer) and custom car radio for streams and local playlists. | [Release](https://github.com/PEVsufferer/ViceDrive/releases/latest) |
 | <img src="assets/source/crash.png" width="48"> | **[ViceCrash](https://github.com/PEVsufferer/ViceCrash)** | Crash catcher, D3D12 DRED GPU-fault analyzer and report viewer. | [Release](https://github.com/PEVsufferer/ViceCrash/releases/latest) |
 
 ## Install
@@ -45,7 +46,7 @@ Get-FileHash .\ViceSuite-AllInOne.zip -Algorithm SHA256
 
 ## Keymap
 
-The default keys never overlap, so all five mods can run at once. Every bind fires only on its exact modifier set, so `Ctrl+F12` is not `F12`. You can rebind any of them in the mod's settings or `.ini`.
+The default keys never overlap, so all six mods can run at once. Every bind fires only on its exact modifier set, so `Ctrl+F12` is not `F12`. You can rebind any of them in the mod's settings or `.ini`.
 
 | Mod | Keyboard | Controller | Action |
 |---|---|---|---|
@@ -60,6 +61,9 @@ The default keys never overlap, so all five mods can run at once. Every bind fir
 | ViceMon | `Ctrl+Shift+B` | | Start / abort a benchmark capture |
 | ViceMon | `Ctrl+Shift+R` | | Reset live stats |
 | ViceMon | `Ctrl+Shift+C` | | Cycle HUD corner |
+| ViceDrive | `F8` | | Open / close the radio panel |
+| ViceDrive | `Shift+F8` | | Show / hide the dash |
+| ViceDrive | `[` / `]` or wheel, `,` / `.`, `\`, `'` | | Station, volume, mute, power (radio panel open) |
 | ViceCrash | none | | Opens by itself after a crash; run `ViceCrashUI.exe` for Pre-Flight Scan |
 | ViceASI | none | | Configure with `ViceASI-Setup.exe` |
 
@@ -75,6 +79,7 @@ At run time the mods keep their settings and logs in their own folders under `%L
 ├── VImenu\      VImenu.ini, VImenuWaypoints.ini
 ├── ViceCam\     ViceCam.ini, ViceCamWaypoints.ini
 ├── ViceMon\     ViceMon.ini, FrameView benchmark CSV/JSON files
+├── ViceDrive\   ViceDrive.ini, stations.json, playlists\ (your music)
 └── ViceCrash\   ViceCrash.ini, ViceCrashLogs\ (reports, minidumps)
 ```
 
@@ -92,7 +97,7 @@ The mods have to share the same DirectX 12 swap chain, command queue and window.
 - **One window-procedure chain.** A `Local\ViceSuite_WndProcInit` mutex serialises subclassing. Each mod puts its `WndProc` back when it unloads, and input that an open menu used is not passed on to the game.
 - **Device-lost safe.** On `DXGI_ERROR_DEVICE_REMOVED` the overlays release their D3D12 objects and pick up the new command queue instead of crashing.
 
-All five are single-player and offline. None of them opens network connections.
+All six are single-player. Only ViceDrive's radio opens network connections, and only to the stream URLs in its `stations.json`; the other five never do.
 
 ## Build the bundle yourself
 
@@ -112,11 +117,11 @@ To rebuild the brand assets from `assets/source/`, you need Python 3 with Pillow
 
 ```powershell
 python tools\make_assets.py .. ViceSuite   # this hub's assets\
-python tools\make_assets.py <out-root>     # assets\ for all five mod repos
+python tools\make_assets.py <out-root>     # assets\ for all six mod repos
 ```
 
 ## License
 
-ViceSuite and all five mods are licensed **GPL-3.0-or-later** (see [LICENSE](LICENSE)). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in each mod's own notices.
+ViceSuite and all six mods are licensed **GPL-3.0-or-later** (see [LICENSE](LICENSE)). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in each mod's own notices.
 
 They are independent fan projects, not affiliated with or endorsed by any game publisher. They are for single-player use only.

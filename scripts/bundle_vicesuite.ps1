@@ -14,7 +14,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
-$repos = "ViceASI", "VImenu", "ViceCam", "ViceMon", "ViceCrash"
+$repos = "ViceASI", "VImenu", "ViceCam", "ViceMon", "ViceDrive", "ViceCrash"
 $work = Join-Path $root "dist\work"
 $stage = Join-Path $root "dist\ViceSuite-AllInOne"
 Remove-Item -Recurse -Force $work, $stage -ErrorAction SilentlyContinue
@@ -70,7 +70,7 @@ Licensed GPL-3.0-or-later; see docs\<Mod>\ for each mod's README, LICENSE and no
 $files = Get-ChildItem $stage -Recurse -File
 $strayDll = $files | Where-Object { $_.Extension -eq ".dll" -and $_.DirectoryName -ne "$stage\ViceASI\dlls" }
 if ($strayDll) { throw "proxy DLL outside ViceASI\dlls: $($strayDll.FullName -join ', ')" }
-foreach ($need in "VImenu.asi", "ViceCam.asi", "ViceMon.asi", "ViceCrash.asi", "ViceCrashUI.exe") {
+foreach ($need in "VImenu.asi", "ViceCam.asi", "ViceMon.asi", "ViceDrive.asi", "ViceCrash.asi", "ViceCrashUI.exe") {
     if (-not (Test-Path "$stage\plugins\$need")) { throw "missing plugins\$need" }
 }
 $dupes = $files | Where-Object { $_.DirectoryName -notlike "$stage\docs*" } | Group-Object Name | Where-Object Count -gt 1
