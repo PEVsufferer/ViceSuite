@@ -3,16 +3,20 @@
 #
 #   .\scripts\bundle_vicesuite.ps1          # download each repo's latest GitHub release (needs gh)
 #   .\scripts\bundle_vicesuite.ps1 -Local   # use ..\<Repo>\dist\<Repo>-v*-win64.zip from sibling checkouts
+#   .\scripts\bundle_vicesuite.ps1 -FromBuild VImenu,ViceCam   # those plugins from ..\<Repo>\build\Release (clean main)
 #
 # Layout (one proxy DLL is picked by the user, so they stay in their own folder, never next to the plugins):
 #   ViceASI\ViceASI-Setup.exe, ViceASI\dlls\{winmm,dinput8,version}.dll
 #   plugins\ *.asi, ViceCrashUI.exe, default *.ini   -> copy into <game>\plugins\
 #   docs\<Repo>\ README / LICENSE / notices of each mod
+#   ViceSuite-Manager.bat / .ps1 at the root: install, enable/disable and quick config
 param(
     [switch]$Local,
+    [string[]]$FromBuild = @(),
     [string]$Owner = "PEVsufferer"
 )
 $ErrorActionPreference = "Stop"
+$FromBuild = @($FromBuild | ForEach-Object { $_ -split "," } | Where-Object { $_ })  # "-File" passes A,B as one string
 $root = Split-Path $PSScriptRoot -Parent
 $repos = "ViceASI", "VImenu", "ViceCam", "ViceMon", "ViceDrive", "ViceCrash"
 $work = Join-Path $root "dist\work"
@@ -51,10 +55,30 @@ foreach ($r in $repos) {
     }
 }
 
+# Plugins built from a sibling checkout's current main replace the release copy. With no uncommitted changes,
+# a build newer than every tracked source file was built from HEAD.
+foreach ($r in $FromBuild) {
+    $repo = Join-Path $root "..\$r"
+    $asi = Join-Path $repo "build\Release\$r.asi"
+    if (-not (Test-Path $asi)) { throw "$r : no build\Release\$r.asi (build it first)" }
+    if (git -C $repo status --porcelain --untracked-files=no) { throw "$r : uncommitted changes, commit before bundling" }
+    $head = git -C $repo log -1 --format=%h
+    $newest = git -C $repo ls-files -- src third_party CMakeLists.txt | ForEach-Object { (Get-Item (Join-Path $repo $_)).LastWriteTime } |
+        Sort-Object | Select-Object -Last 1
+    if ((Get-Item $asi).LastWriteTime -lt $newest) { throw "$r : build\Release\$r.asi is older than its sources, rebuild it" }
+    Copy-Item $asi "$stage\plugins" -Force
+    $versions = $versions | ForEach-Object { if ($_ -like "$r *") { "$_+main.$head" } else { $_ } }
+}
+Copy-Item (Join-Path $root "ViceSuite-Manager.ps1"), (Join-Path $root "ViceSuite-Manager.bat") $stage
+
 @"
 ViceSuite All-in-One  -  https://github.com/$Owner/ViceSuite
 
 $($versions -join "`r`n")
+
+Quickest: double-click ViceSuite-Manager.bat. It finds your plugin folder, installs or updates
+every plugin, can add the ViceASI proxy DLL, enables/disables single mods (.asi <-> .asi.disabled)
+and changes the most used settings (it backs up each .ini first). Or do it by hand:
 
 1. Run ViceASI\ViceASI-Setup.exe, pick the game folder and install ONE proxy DLL
    (winmm.dll is the default; dinput8.dll / version.dll only if winmm.dll is taken).
@@ -72,6 +96,9 @@ $strayDll = $files | Where-Object { $_.Extension -eq ".dll" -and $_.DirectoryNam
 if ($strayDll) { throw "proxy DLL outside ViceASI\dlls: $($strayDll.FullName -join ', ')" }
 foreach ($need in "VImenu.asi", "ViceCam.asi", "ViceMon.asi", "ViceDrive.asi", "ViceCrash.asi", "ViceCrashUI.exe") {
     if (-not (Test-Path "$stage\plugins\$need")) { throw "missing plugins\$need" }
+}
+foreach ($need in "ViceSuite-Manager.ps1", "ViceSuite-Manager.bat") {
+    if (-not (Test-Path "$stage\$need")) { throw "missing $need" }
 }
 $dupes = $files | Where-Object { $_.DirectoryName -notlike "$stage\docs*" } | Group-Object Name | Where-Object Count -gt 1
 if ($dupes) { throw "duplicate files: $($dupes.Name -join ', ')" }

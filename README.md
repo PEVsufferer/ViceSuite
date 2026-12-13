@@ -30,8 +30,19 @@ You can install any one of them on its own or all six together. Each mod ships f
 
 ## Install
 
-**All-in-one:**
+**All-in-one with the Manager (quickest):**
 1. Download `ViceSuite-AllInOne.zip` from the [latest ViceSuite release](https://github.com/PEVsufferer/ViceSuite/releases/latest) and extract it anywhere outside the game folder.
+2. Double-click `ViceSuite-Manager.bat`. It's a console menu (plain PowerShell, no modules, no admin) that:
+   - finds your plugin folder (`plugins\`, `scripts\` or a launcher's `mods\` folder), or takes any path you paste;
+   - **[I]** installs or updates all five plugins, keeping a disabled one disabled;
+   - **[P]** installs the ViceASI proxy as `winmm.dll`, `dinput8.dll` or `version.dll` in the game folder. It never overwrites another mod's DLL: chain-loading one is left to `ViceASI-Setup.exe`;
+   - **[1-6]** enables or disables a mod by renaming `<Mod>.asi` to `<Mod>.asi.disabled`, the same convention Setup uses, and shows each mod's version and whether it matches the bundle;
+   - **[C]** sets the most used options: ViceDrive `show_dash`, `spotify_car_sync`, `spotify_cabin_eq`, `demo_mode`; ViceMon `HudCorner` and `HudMode`. It backs up each `.ini` (`.ini.bak-<date>`) before its first change.
+
+   It also runs non-interactively, e.g. `.\ViceSuite-Manager.ps1 -Install -Target <plugin folder>`, `-Toggle ViceCam`, `-Set ViceMon.HudCorner=1` or `-Status`.
+
+**All-in-one by hand:**
+1. Extract `ViceSuite-AllInOne.zip` as above.
 2. Run `ViceASI\ViceASI-Setup.exe`, choose the game folder and install **one** proxy DLL. `winmm.dll` is the default. Use `dinput8.dll` or `version.dll` only if `winmm.dll` is already taken. The three files in `ViceASI\dlls\` are alternatives: never copy all of them.
 3. Copy what you want from `plugins\` into `<game folder>\plugins\`, or add the `.asi` files with Setup's **+ Add .asi...**. Keep `ViceCrashUI.exe` next to `ViceCrash.asi`.
 4. Start the game.
@@ -106,11 +117,14 @@ You need Windows, PowerShell 5.1+ and the [GitHub CLI](https://cli.github.com/).
 ```powershell
 .\scripts\bundle_vicesuite.ps1          # download each mod's latest release and build dist\ViceSuite-AllInOne.zip
 .\scripts\bundle_vicesuite.ps1 -Local   # use ..\<Mod>\dist\*.zip from sibling checkouts instead
+.\scripts\bundle_vicesuite.ps1 -FromBuild VImenu,ViceCam   # take those plugins from ..\<Mod>\build\Release
 ```
+
+`-FromBuild` only accepts a checkout with no uncommitted changes and a build newer than its sources. The bundle's `README.txt` then lists the version as e.g. `v1.2.0+main.47ab2b0`.
 
 The script checks the bundle and stops if:
 - a proxy DLL is anywhere other than `ViceASI\dlls\`;
-- a plugin is missing;
+- a plugin or the Manager is missing;
 - a file name appears twice.
 
 To rebuild the brand assets from `assets/source/`, you need Python 3 with Pillow and NumPy:
