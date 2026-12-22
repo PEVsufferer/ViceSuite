@@ -1,0 +1,55 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # gh release create on v* tags
+  id-token: write
+  attestations: write
+
+jobs:
+  bundle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build All-in-One bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: ./scripts/bundle_vicesuite.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ViceSuite-${{ github.sha }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Attest build provenance
+        if: github.event.repository.private == false
+        continue-on-error: true
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Publish release
+        if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          # Idempotent: skip when a release for this tag already exists (e.g. published manually).
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag already exists; skipping creation."
+            exit 0
+          }
+          gh release create $tag dist/ViceSuite-AllInOne.zip dist/SHA256SUMS.txt `
+            --title "ViceSuite $tag" --generate-notes

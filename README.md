@@ -19,14 +19,14 @@ You can install any one of them on its own or all six together. Each mod ships f
 
 ## The mods
 
-| | Mod | What it does | Latest |
+| | Mod | What it does | Latest (v1.0.1 bundle) |
 |---|---|---|---|
-| <img src="assets/source/ASI.png" width="48"> | **[ViceASI](https://github.com/PEVsufferer/ViceASI)** | Small, auditable x64 `.asi` loader with a Setup & Plugin Manager. The others load through it. | [Release](https://github.com/PEVsufferer/ViceASI/releases/latest) |
-| <img src="assets/source/menu.png" width="48"> | **[VImenu](https://github.com/PEVsufferer/VImenu)** | Single-player, offline mod menu and trainer overlay. | [Release](https://github.com/PEVsufferer/VImenu/releases/latest) |
-| <img src="assets/source/cam.png" width="48"> | **[ViceCam](https://github.com/PEVsufferer/ViceCam)** | Freecam, teleport and benchmark-tour overlay for controller and keyboard/mouse. | [Release](https://github.com/PEVsufferer/ViceCam/releases/latest) |
-| <img src="assets/source/mon.png" width="48"> | **[ViceMon](https://github.com/PEVsufferer/ViceMon)** | In-process performance HUD and FrameView-compatible CSV benchmarker. | [Release](https://github.com/PEVsufferer/ViceMon/releases/latest) |
-| <img src="assets/source/drive.png" width="48"> | **[ViceDrive](https://github.com/PEVsufferer/ViceDrive)** | In-vehicle digital dash (speed, RPM, gear, G-meter, 0–100 timer) with automatic live telemetry from the game's script natives (or your own pointer chain), and a car radio for streams, local playlists and Spotify (car sync). | [Release](https://github.com/PEVsufferer/ViceDrive/releases/latest) |
-| <img src="assets/source/crash.png" width="48"> | **[ViceCrash](https://github.com/PEVsufferer/ViceCrash)** | Crash catcher, D3D12 DRED GPU-fault analyzer and report viewer. | [Release](https://github.com/PEVsufferer/ViceCrash/releases/latest) |
+| <img src="assets/source/ASI.png" width="48"> | **[ViceASI](https://github.com/PEVsufferer/ViceASI)** | Small, auditable x64 `.asi` loader with a Setup & Plugin Manager. The others load through it. | [v1.2.1](https://github.com/PEVsufferer/ViceASI/releases/latest) |
+| <img src="assets/source/menu.png" width="48"> | **[VImenu](https://github.com/PEVsufferer/VImenu)** | Single-player, offline mod menu and trainer overlay. | [v1.2.2](https://github.com/PEVsufferer/VImenu/releases/latest) |
+| <img src="assets/source/cam.png" width="48"> | **[ViceCam](https://github.com/PEVsufferer/ViceCam)** | Freecam, teleport and benchmark-tour overlay for controller and keyboard/mouse. | [v1.2.2](https://github.com/PEVsufferer/ViceCam/releases/latest) |
+| <img src="assets/source/mon.png" width="48"> | **[ViceMon](https://github.com/PEVsufferer/ViceMon)** | In-process performance HUD and FrameView-compatible CSV benchmarker. | [v1.2.1](https://github.com/PEVsufferer/ViceMon/releases/latest) |
+| <img src="assets/source/drive.png" width="48"> | **[ViceDrive](https://github.com/PEVsufferer/ViceDrive)** | In-vehicle digital dash (speed, RPM, gear, G-meter, 0–100 timer) with automatic live telemetry from the game's script natives (or your own pointer chain), and a car radio for streams, local playlists and Spotify (car sync). | [v1.2.2](https://github.com/PEVsufferer/ViceDrive/releases/latest) |
+| <img src="assets/source/crash.png" width="48"> | **[ViceCrash](https://github.com/PEVsufferer/ViceCrash)** | Crash catcher, D3D12 DRED GPU-fault analyzer and report viewer. | [v1.2.1](https://github.com/PEVsufferer/ViceCrash/releases/latest) |
 
 ## Install
 
@@ -120,7 +120,7 @@ You need Windows, PowerShell 5.1+ and the [GitHub CLI](https://cli.github.com/).
 .\scripts\bundle_vicesuite.ps1 -FromBuild VImenu,ViceCam   # take those plugins from ..\<Mod>\build\Release
 ```
 
-`-FromBuild` only accepts a checkout with no uncommitted changes and a build newer than its sources. The bundle's `README.txt` then lists the version as e.g. `v1.2.1+main.5173201`.
+`-FromBuild` only accepts a checkout with no uncommitted changes and a build newer than its sources. The bundle's `README.txt` then lists the version as e.g. `v1.2.2+main.5173201`.
 
 The script checks the bundle and stops if:
 - a proxy DLL is anywhere other than `ViceASI\dlls\`;
@@ -132,6 +132,17 @@ To rebuild the brand assets from `assets/source/`, you need Python 3 with Pillow
 ```powershell
 python tools\make_assets.py .. ViceSuite   # this hub's assets\
 python tools\make_assets.py <out-root>     # assets\ for all six mod repos
+```
+
+## Security & Verification
+
+- **Offline, single-player design:** All six mods are for single-player use only and contain no telemetry or update checks. Five make zero network connections; only ViceDrive's opt-in car radio connects to the stream URLs in your `stations.json` when enabled. Do not use ViceSuite online or alongside anti-cheat software.
+- **License:** ViceSuite and all six mods are licensed **GPL-3.0-or-later** (see [LICENSE](LICENSE)). Third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in each mod's `docs\<Mod>\THIRD_PARTY_NOTICES.md`.
+- **Verify downloads:** Every release includes `SHA256SUMS.txt` and GitHub build-provenance attestations:
+
+```powershell
+Get-FileHash .\ViceSuite-AllInOne.zip -Algorithm SHA256
+gh attestation verify .\ViceSuite-AllInOne.zip --owner PEVsufferer
 ```
 
 ## License
