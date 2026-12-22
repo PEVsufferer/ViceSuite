@@ -150,3 +150,5 @@ gh attestation verify .\ViceSuite-AllInOne.zip --owner PEVsufferer
 ViceSuite and all six mods are licensed **GPL-3.0-or-later** (see [LICENSE](LICENSE)). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in each mod's own notices.
 
 They are independent fan projects, not affiliated with or endorsed by any game publisher. They are for single-player use only.
+
+Free & open source forever — if you'd like to help cover dev costs or buy me a coffee, [Ko-fi](https://ko-fi.com/devsott) is open (totally optional!).
